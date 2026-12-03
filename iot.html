@@ -74,7 +74,7 @@ while True:
     print("MSG", msg.decode())
     time.sleep(1)</p>
 <p>--------</p>
-<p>3. ZigBee End Device Sender (Z_End_device_Computer and Kit Code.py | Py 3) — Simple Steps &amp; When to Execute: (1) Plug second XBee USB adapter into PC/Pi and check COM port (e.g. COM12, or /dev/ttyUSB0 on Pi). (2) In XCTU -&gt; Add device (9600 baud) -&gt; set Router/End Device (CE=0), set SAME PAN ID as Coordinator (e.g. ID=1234), set DH=0 &amp; DL=0 (or AP=1/2 for API frames) -&gt; click Write. (3) Close XCTU so COM port is free. (4) WHEN TO EXECUTE: Run this End Device code SECOND, AFTER the Coordinator code is already running.</p>
+<p>3. ZigBee End Device Sender (Z_End_device_Computer and Kit Code.py | Py 3) — Simple Steps &amp; When to Execute: (1) Plug second XBee USB adapter into PC/Pi and check COM port (e.g. COM12, or /dev/ttyUSB0 on Pi). (2) In XCTU -&gt; Add device (9600 baud) -&gt; set Router/End Device (CE=0), set SAME PAN ID as Coordinator (e.g. ID=1234), set JV=1 (Channel Verification Enabled so router verifies/rejoins Coordinator on startup), set DH=0 &amp; DL=0 (or AP=1/2 for API frames) -&gt; click Write. (3) Close XCTU so COM port is free. (4) WHEN TO EXECUTE: Run this End Device code SECOND, AFTER the Coordinator code is already running.</p>
 <p style="white-space:pre-wrap"># SIMPLE CONNECTION &amp; XCTU PREPROCESS STEPS:
 # 1. Mount second XBee module on USB adapter and plug into PC (or Pi)
 # 2. Check COM port in Windows Device Manager (e.g. COM12) or /dev/ttyUSB0 on Pi
@@ -82,6 +82,8 @@ while True:
 # 4. Configure Router / End Device in XCTU:
 #    - Firmware/Function Set: ZigBee Router or End Device (CE = 0 Disabled)
 #    - PAN ID (ID): MUST match Coordinator (e.g. 1234)
+#    - Channel Verification (JV): set JV = 1 (Enabled) so Router checks for
+#      the Coordinator on startup and rejoins automatically if channel changed
 #    - Addressing: DH=0, DL=0 (sends to Coordinator) and AP=0 for plain-text Python
 #      (or AP=1/2 if testing API frames in XCTU Console)
 #    - Click Write (pencil icon) to save settings
